@@ -14,3 +14,6 @@ Enable the camera, keep both shoulders, elbows and wrists visible, raise your fi
 
 ## Implementation notes
 Pose inference is local; libraries and model weights initially download from CDNs. No API key is required. Punch recognition is heuristic and requires camera testing and threshold tuning. Pad scoring uses gestures, not collision detection. The memory challenge tests ordered recall rather than exact rhythmic timing. Bag motion is simulated, not measured impact force. Use controlled air punches with clear space around you; never strike the screen.
+
+## Startup and caching
+The arena renders independently of the pose and physics engines. Enable Camera loads the full pose library and model; selecting Heavy Bag loads Rapier. A service worker caches eligible versioned CDN assets and pose weights after it takes control of the page. The first visit may still require downloads, and subsequent visits still initialize the selected engines. Browser cache eviction or blocked cross-origin requests may require downloading again. No ESP32 hardware is required.
