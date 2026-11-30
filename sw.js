@@ -1,5 +1,5 @@
-const CACHE='boxinglab-assets-v1';
+const CACHE='boxinglab-assets-v2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('boxinglab-assets-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
-function cacheable(url){return url.origin==='https://cdn.jsdelivr.net'&&/^\/npm\/(three@0\.170\.0|@dimforge\/rapier3d-compat@0\.14\.0|@mediapipe\/tasks-vision@0\.10\.22)(\/|$)/.test(url.pathname)||url.origin==='https://storage.googleapis.com'&&url.pathname==='/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task'}
+function cacheable(url){return url.origin==='https://cdn.jsdelivr.net'&&/^\/npm\/(three@0\.170\.0|@dimforge\/rapier3d-compat@0\.14\.0|@mediapipe\/tasks-vision@0\.10\.21)(\/|$)/.test(url.pathname)||url.origin==='https://storage.googleapis.com'&&url.pathname==='/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task'}
 self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url);if(req.method!=='GET'||req.headers.has('range')||!cacheable(url))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;const response=await fetch(req);if(response.ok||response.type==='opaque'){try{await cache.put(req,response.clone())}catch(e){console.warn('Asset cache write failed',e)}}return response})())});
